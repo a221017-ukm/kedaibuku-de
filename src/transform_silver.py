@@ -55,7 +55,10 @@ def latest_fx_rate():
     latest = sorted(glob.glob(f"{BRONZE}/fx_gbp_*.json"))[-1]
     with open(latest) as f:
         rate = json.load(f)["data"]["rate"]
-    return rate["middle_rate"], rate["date"]
+    middle = rate.get("middle_rate")
+    if middle is None:  # some BNM sessions publish only buying and selling rates
+        middle = (rate["buying_rate"] + rate["selling_rate"]) / 2
+    return middle, rate["date"]
 
 
 def clean_books():

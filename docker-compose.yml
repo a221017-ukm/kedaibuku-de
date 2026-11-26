@@ -11,7 +11,7 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
- 
+
   adminer:
     image: adminer
     ports:
@@ -27,7 +27,25 @@ services:
       - "19000:9000"
     volumes:
       - s3data:/data
- 
+
+  airflow:
+    build: .                           # builds the image from Dockerfile
+    container_name: kedai-airflow
+    command: standalone                # all of Airflow in one container, fine for learning
+    user: "${AIRFLOW_UID:-50000}:0"
+    env_file: .env
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Asia/Kuala_Lumpur
+      PG_HOST: postgres                # inside Docker, the database is found by its service name
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./:/opt/airflow/project
+    depends_on:
+      - postgres
+
 volumes:
   pgdata:
   s3data:
