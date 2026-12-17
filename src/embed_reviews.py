@@ -16,7 +16,7 @@ DIM = 384
 # Zero-shot topic tagging: describe each topic in a few phrases (both languages); no training data needed
 ASPECTS = {
     "delivery":  ["delivery was slow or fast", "the parcel arrived late", "shipping time", "penghantaran lambat"],
-    "packaging": ["the book arrived damaged", "torn cover, bent pages", "well packed box", "bungkusan rosak"],
+    "packaging": ["the book arrived damaged", "torn cover, bent pages", "well packed box", "well packed, book in good condition", "bungkusan rosak"],
     "price":     ["the price is too expensive", "good value for money", "cheap price", "harga mahal"],
     "content":   ["the story and writing quality", "boring plot", "well written book", "jalan cerita menarik"],
     "service":   ["customer service and seller response", "no reply to my refund request", "helpful seller",
