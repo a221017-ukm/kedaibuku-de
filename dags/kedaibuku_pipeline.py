@@ -78,7 +78,18 @@ def kedaibuku_pipeline():
             raise ValueError(f"gold check failed: {rows} rows, {negative} negative revenues")
         logging.info("gold.fact_sales OK: %s rows", rows)
 
-    [extract_books(), extract_fx()] >> transform_silver() >> load_gold() >> check_gold()
+
+    @task 
+    def apply_governance(): 
+        use_project() 
+        from pathlib import Path 
+        from db import get_engine 
+        with get_engine().begin() as conn: 
+            conn.exec_driver_sql(Path("sql/governance.sql").read_text())
+
+    [extract_books(), extract_fx()] >> transform_silver() >> load_gold() >> apply_governance() >> check_gold()
+
+    
 
 
 kedaibuku_pipeline()
